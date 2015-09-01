@@ -24,6 +24,14 @@ int main(int argc, char **argv)
 }
 
 ```
+### Currently supported assertions
+
+```C
+void chibi_assert_not_null(void *ptr);
+void chibi_fail(const char *msg);
+void chibi_assert(int cond);
+void chibi_assert_msg(int cond, const char *msg);
+```
 
 ### Test fixtures
 
