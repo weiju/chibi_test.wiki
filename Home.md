@@ -1,5 +1,31 @@
 ## Welcome to the chibi_test wiki!
 
+### General Usage
+
+The simplest case is to define a test suite using `chibi_suite_new()`, define a test case using the `CHIBI_TEST` macro and add it to the suite using `chibi_suite_add_test()`. The standard runner function is `chibi_suite_run()`, and `chibi_suite_summary()` will print a simple report to the console. Free up the resources associated with the test suite using `chibi_suite_delete()`.
+
+```C
+#include "chibi.h"
+
+CHIBI_TEST(MyTest)
+{
+  ...
+}
+
+int main(int argc, char **argv)
+{
+  chibi_suite *suite = chibi_suite_new();
+  chibi_suite_add_test(suite, MyTest);
+  chibi_suite_run(suite);
+  chibi_suite_summary(suite);
+  chibi_suite_delete(suite);
+
+  return 0;
+}
+
+```
+
+
 ### How to use with automake
 
 chibi_test provides a simple test runner that supports the TAP protocol. If you are using automake, using this runner can help providing more details about your tests.
