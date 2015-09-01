@@ -44,8 +44,8 @@ void mysetup(void *userdata) {...}
 void myteardown(void *userdata) {...}
 CHIBI_TEST(mytest)
 {
-  /* access userdata object through the implicit variable tc */
-  do_something_with(tc->userdata);
+  /* access userdata object through the TC_USERDATA value */
+  do_something_with(TC_USERDATA);
 }
 
 int main(int argc, char **argv)
