@@ -8,7 +8,7 @@ For more information about the TAP protocol: [automake: Using the TAP test proto
 
 Below are some examples how to set up the respective project files to support TAP protocol tests.
 
-**test.c**
+**mytest.c**
 ```C
 #include "chibi.h"
 
