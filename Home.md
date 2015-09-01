@@ -25,6 +25,18 @@ int main(int argc, char **argv)
 
 ```
 
+### Test fixtures
+
+You can define test suites that will call user-defined setup()/teardown() functions using `chibi_suite_new_fixture()`:
+```C
+struct { int a; } mydata;
+void mysetup(void *userdata) {...}
+void myteardown(void *userdata) {...}
+chibi_suite *suite = chibi_suite_new_fixture(mysetup, myteardown, &mydata);
+...
+chibi_suite_run(suite);
+...
+```
 
 ### How to use with automake
 
