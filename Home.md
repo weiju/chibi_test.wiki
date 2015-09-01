@@ -31,6 +31,7 @@ void chibi_assert_not_null(void *ptr);
 void chibi_fail(const char *msg);
 void chibi_assert(int cond);
 void chibi_assert_msg(int cond, const char *msg);
+void chibi_assert_eq_int(int expected, int value);
 ```
 
 ### Test fixtures
