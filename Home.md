@@ -42,10 +42,20 @@ You can define test suites that will call user-defined setup()/teardown() functi
 struct { int a; } mydata;
 void mysetup(void *userdata) {...}
 void myteardown(void *userdata) {...}
-chibi_suite *suite = chibi_suite_new_fixture(mysetup, myteardown, &mydata);
-...
-chibi_suite_run(suite);
-...
+CHIBI_TEST(mytest)
+{
+  /* access userdata object through the implicit variable tc */
+  do_something_with(tc->userdata);
+}
+
+int main(int argc, char **argv)
+{
+  ...
+  chibi_suite *suite = chibi_suite_new_fixture(mysetup, myteardown, &mydata);
+  ...
+  chibi_suite_run(suite);
+  ...
+}
 ```
 
 ### How to use with automake
