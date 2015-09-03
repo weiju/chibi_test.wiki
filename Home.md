@@ -60,7 +60,7 @@ int main(int argc, char **argv)
 
 ### Nested suites
 
-You can use `chibi_suite_add_suite()` to create groups of test cases and run them together as part of a top level test suite:
+You can use `chibi_suite_add_suite()` to create groups of test cases and run them together as part of a top level test suite. This is particularly useful if you want to group related tests into suites and/or define sets of test cases with certain fixtures:
 
 ```C
 int main(int argc, char **argv)
