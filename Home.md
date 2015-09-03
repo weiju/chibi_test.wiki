@@ -58,6 +58,27 @@ int main(int argc, char **argv)
 }
 ```
 
+### Nested suites
+
+You can use `chibi_suite_add_suite()` to create groups of test cases and run them together as part of a top level test suite:
+
+```C
+int main(int argc, char **argv)
+{
+  ...
+  chibi_suite *toplevel = chibi_suite_new();
+  chibi_suite *group1 = chibi_suite_new();
+  chibi_suite *group2 = chibi_suite_new();
+
+  chibi_suite_add_suite(toplevel, group1);
+  chibi_suite_add_suite(toplevel, group2);
+  ...
+  chibi_suite_run(toplevel);
+  ...
+}
+```
+
+
 ### How to use with automake
 
 chibi_test provides a simple test runner that supports the TAP protocol. If you are using automake, using this runner can help providing more details about your tests.
