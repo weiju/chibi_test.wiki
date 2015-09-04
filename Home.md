@@ -1,4 +1,4 @@
-## Welcome to the chibi_test wiki!
+## Welcome to the chibitest.c wiki!
 
 ### General Usage
 
@@ -16,8 +16,8 @@ int main(int argc, char **argv)
 {
   chibi_suite *suite = chibi_suite_new();
   chibi_suite_add_test(suite, MyTest);
-  chibi_suite_run(suite);
-  chibi_suite_summary(suite);
+  chibi_suite_run(suite, NULL);
+  chibi_suite_print_summary(suite);
   chibi_suite_delete(suite);
 
   return 0;
@@ -52,8 +52,9 @@ int main(int argc, char **argv)
 {
   ...
   chibi_suite *suite = chibi_suite_new_fixture(mysetup, myteardown, &mydata);
+  chibi_summary_data summary;
   ...
-  chibi_suite_run(suite);
+  chibi_suite_run(suite, &summary);
   ...
 }
 ```
@@ -67,13 +68,14 @@ int main(int argc, char **argv)
 {
   ...
   chibi_suite *toplevel = chibi_suite_new();
+  chibi_summary_data summary;
   chibi_suite *group1 = chibi_suite_new();
   chibi_suite *group2 = chibi_suite_new();
 
   chibi_suite_add_suite(toplevel, group1);
   chibi_suite_add_suite(toplevel, group2);
   ...
-  chibi_suite_run(toplevel);
+  chibi_suite_run(toplevel, &summary);
   ...
 }
 ```
@@ -99,8 +101,7 @@ int main(int argc, char **argv)
   chibi_suite_add_test(suite, MyTest1);
   chibi_suite_add_test(suite, MyTest2);
   ...
-  chibi_suite_run_tap(suite);
-  chibi_suite_summary_data(suite, &summary);
+  chibi_suite_run_tap(suite, &summary);
   chibi_suite_delete(suite);
   return summary.num_failures;
 }
