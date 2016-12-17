@@ -14,7 +14,7 @@ CHIBI_TEST(MyTest)
 
 int main(int argc, char **argv)
 {
-  chibi_suite *suite = chibi_suite_new();
+  chibi_suite *suite = chibi_suite_new("MySuite");
   chibi_suite_add_test(suite, MyTest);
   chibi_suite_run(suite, NULL);
   chibi_suite_delete(suite);
@@ -50,7 +50,7 @@ CHIBI_TEST(mytest)
 int main(int argc, char **argv)
 {
   ...
-  chibi_suite *suite = chibi_suite_new_fixture(mysetup, myteardown, &mydata);
+  chibi_suite *suite = chibi_suite_new_fixture("MySuite", mysetup, myteardown, &mydata);
   chibi_summary_data summary;
   ...
   chibi_suite_run(suite, &summary);
@@ -66,10 +66,10 @@ You can use `chibi_suite_add_suite()` to create groups of test cases and run the
 int main(int argc, char **argv)
 {
   ...
-  chibi_suite *toplevel = chibi_suite_new();
+  chibi_suite *toplevel = chibi_suite_new("ToplevelSuite");
   chibi_summary_data summary;
-  chibi_suite *group1 = chibi_suite_new();
-  chibi_suite *group2 = chibi_suite_new();
+  chibi_suite *group1 = chibi_suite_new("ChildSuite1");
+  chibi_suite *group2 = chibi_suite_new("ChildSuite2");
 
   chibi_suite_add_suite(toplevel, group1);
   chibi_suite_add_suite(toplevel, group2);
@@ -95,7 +95,7 @@ Below are some examples how to set up the respective project files to support TA
 ...
 int main(int argc, char **argv)
 {
-  chibi_suite *suite = chibi_suite_new();
+  chibi_suite *suite = chibi_suite_new("MySuite");
   chibi_summary_data summary;
   chibi_suite_add_test(suite, MyTest1);
   chibi_suite_add_test(suite, MyTest2);
